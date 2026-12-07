@@ -1,0 +1,10 @@
+{
+  "tool": "format_text",
+  "arguments": {
+    "text": "hi 🌱 你好",
+    "action": {
+      "type": "font",
+      "style": "italic"
+    }
+  }
+}

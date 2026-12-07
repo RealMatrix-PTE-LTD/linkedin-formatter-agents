@@ -1,0 +1,32 @@
+{
+  "name": "linkedin-formatter-agents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local CLI, MCP and Skill for LinkedIn draft formatting and checks",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RealMatrix-PTE-LTD/linkedin-formatter-agents.git"
+  },
+  "scripts": {
+    "build": "node agents/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run build && node agents/verify.mjs",
+    "release:package": "npm run check && node agents/package.mjs && node agents/verify-release.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "entities": "9.0.0",
+    "marked": "18.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.39",
+    "esbuild": "0.28.1",
+    "typescript": "5.9.3"
+  }
+}

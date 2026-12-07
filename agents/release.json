@@ -1,0 +1,5 @@
+{
+  "version": "0.1.0",
+  "repository": "RealMatrix-PTE-LTD/linkedin-formatter-agents",
+  "node": ">=20.19.0"
+}

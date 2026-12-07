@@ -1,0 +1,9 @@
+{
+  "tool": "audit_post",
+  "arguments": {
+    "text": "  A useful draft 🌱  ",
+    "fixes": [
+      "trim_edges"
+    ]
+  }
+}

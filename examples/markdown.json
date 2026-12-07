@@ -1,0 +1,7 @@
+{
+  "tool": "convert_markdown",
+  "arguments": {
+    "text": "## A useful lesson\n\n**Ship** with care 🌱",
+    "mode": "plain"
+  }
+}
