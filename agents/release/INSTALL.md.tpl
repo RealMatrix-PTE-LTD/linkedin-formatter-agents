@@ -65,24 +65,39 @@ website's formatter is available without installation.
 
 ## Optional terminal Skill installation
 
-The third-party [Vercel Skills CLI](https://github.com/vercel-labs/skills) can
+The third-party [Vercel Skills CLI](https://github.com/vercel-labs/skills) v{{SKILLS_CLI_VERSION}} can
 install the same bundled Skill directly from our public release tag. It requires
-**Node.js 22.20+**, separately from the tools' 20.19+ requirement. Run from the
-project where you want the Skill:
+**Node.js {{SKILLS_CLI_NODE}}+**, separately from the tools' 20.19+ requirement. Run from the
+project where you want the Skill. For macOS/Linux bash or zsh, or PowerShell 7+,
+run the complete command, including the check before `&&`:
 
 ```sh
-npx skills add {{REPOSITORY}}@v{{VERSION}} --skill linkedin-publishing --agent codex --yes --copy
+{{CODEX_SKILL_COMMAND}}
 ```
 
 For Claude Code:
 
 ```sh
-npx skills add {{REPOSITORY}}@v{{VERSION}} --skill linkedin-publishing --agent claude-code --yes --copy
+{{CLAUDE_SKILL_COMMAND}}
 ```
 
-For another supported agent, omit `--agent` and `--yes` to use the installer's
-agent picker. These commands use project scope; adding `--global` selects user
-scope. Inspect any existing install before reinstalling. The installer has its
+The check stops before the installer runs if either the shared or Claude Code
+Skill destination already exists, including a symlink. Use the agent-led method
+to inspect an existing install rather than removing the check. The Skills CLI
+can automatically enable non-interactive mode inside an agent, even without
+`--yes`; removing that flag alone does not prevent overwriting. Choose
+**Project** when asked, and review any installation summary before continuing.
+
+For other agents, inspect the available Skill without installing:
+
+```sh
+{{INSPECT_SKILL_COMMAND}}
+```
+
+Then use the agent-led procedure and the host's documented destination; the
+shared/Claude destination checks above do not cover every other host. For other
+shells, including Windows PowerShell 5, use the agent-led method as well.
+Only select user/global scope when that is what you intend. The installer has its
 own network/telemetry behavior; `DO_NOT_TRACK=1` disables its telemetry and
 security-audit requests. The agent-led ZIP method above does not require this
 installer, Git, or npm installation of the formatter.
