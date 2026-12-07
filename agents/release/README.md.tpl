@@ -8,7 +8,29 @@ Requires **Node.js 20.19 or later**. No LinkedIn account, API key, or runtime np
 installation is needed for the downloadable tools. This is a **local stdio MCP**,
 not a hosted HTTP endpoint. The tools do not publish posts or retrieve profiles.
 
-## Download v{{VERSION}}
+## Install with your agent
+
+Open [the installation page](https://linkedinformatter.net/for-agents), choose
+**Codex**, **Claude Code**, or another agent, then copy the **install prompt** into
+your agent. Choose **Skill** for the publishing workflow or **MCP** for tool access.
+The prompt follows [INSTALL.md](INSTALL.md), installs v{{VERSION}} for the current
+project, preserves existing settings, and runs a smoke test.
+
+For a terminal install of the Skill (Node.js 22.20+ for the third-party installer):
+
+```sh
+npx skills add {{REPOSITORY}}@v{{VERSION}} --skill linkedin-publishing --agent codex --yes --copy
+```
+
+Replace `codex` with `claude-code` for Claude Code. Project scope is the default.
+The Skill includes its script; no source build is needed. See
+[the installation guide](INSTALL.md) for host paths, MCP configuration, checksum
+verification, other agents, and installation with Node.js 20.19+ using the ZIP.
+
+After installation, ask your agent to use `linkedin-publishing` to convert a
+Markdown draft to plain LinkedIn text and audit the result without publishing.
+
+## Manual downloads · v{{VERSION}}
 
 - [CLI + MCP + Skill ZIP](https://github.com/{{REPOSITORY}}/releases/download/v{{VERSION}}/linkedin-formatter-agents-v{{VERSION}}.zip)
 - [Skill ZIP](https://github.com/{{REPOSITORY}}/releases/download/v{{VERSION}}/linkedin-publishing-v{{VERSION}}.zip)
